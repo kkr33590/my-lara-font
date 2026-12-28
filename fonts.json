@@ -5,8 +5,8 @@
   "fonts": [
     {
       "name": "ProductSans BoldItalic",
-      "author": "kkr3359",
-      "file": "https://raw.githubusercontent.com/kkr33590/my-lara-font/main/fonts/ProductSans-BoldItalic-SFUI.ttf"
+      "url": "https://raw.githubusercontent.com/kkr33590/my-lara-font/main/fonts/ProductSans-BoldItalic-SFUI.ttf",
+      "format": "truetype"
     }
   ]
 }
