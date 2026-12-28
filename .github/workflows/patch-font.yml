@@ -1,0 +1,43 @@
+name: Patch Fonts for lara
+
+on:
+  push:
+    paths:
+      - 'input/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install fontTools
+        run: pip install fonttools
+
+      - name: Patch fonts
+        run: python scripts/fontpatch.py input fonts
+
+      - name: Update fonts.json
+        run: python scripts/update_manifest.py
+
+      - name: Commit patched fonts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fonts/ fonts.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Auto-patch font(s) for lara [skip ci]"
+            git push
+          fi
