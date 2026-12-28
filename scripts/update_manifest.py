@@ -43,8 +43,8 @@ def main():
             raw_url = f"https://raw.githubusercontent.com/{owner}/{repo_name}/{BRANCH}/{FONTS_DIR}/{fname}"
             entries.append({
                 "name": display_name,
-                "author": manifest["repo_author"],
-                "file": raw_url
+                "url": raw_url,
+                "format": "truetype"
             })
 
     manifest["fonts"] = entries
