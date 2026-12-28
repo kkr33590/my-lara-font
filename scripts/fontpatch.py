@@ -9,7 +9,6 @@ Usage: python fontpatch.py <input_dir> <output_dir>
 
 import sys
 import os
-import json
 import traceback
 from fontTools.ttLib import TTFont
 
@@ -23,12 +22,15 @@ def scale_font(font, scale):
     glyf = font["glyf"]
     hmtx = font["hmtx"]
 
+    # fontTools expects a 2x2 matrix as ((a, b), (c, d)), not a flat tuple
+    matrix = ((scale, 0), (0, scale))
+
     for glyph_name in font.getGlyphOrder():
         glyph = glyf[glyph_name]
 
         if glyph.numberOfContours > 0:
             coords, end_pts, flags = glyph.getCoordinates(glyf)
-            coords.transform((scale, 0, 0, scale))
+            coords.transform(matrix)
             glyph.coordinates = coords
         elif glyph.isComposite():
             for component in glyph.components:
