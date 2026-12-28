@@ -2,5 +2,11 @@
   "repo_name": "My Custom Fonts",
   "repo_author": "kkr3359",
   "repo_icon": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/my-larafonts/main/icon.png",
-  "fonts": []
+  "fonts": [
+    {
+      "name": "ProductSans BoldItalic",
+      "author": "kkr3359",
+      "file": "https://raw.githubusercontent.com/kkr33590/my-lara-font/main/fonts/ProductSans-BoldItalic-SFUI.ttf"
+    }
+  ]
 }
